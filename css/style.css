@@ -125,6 +125,7 @@ section{ position:relative; padding:clamp(88px,13vw,180px) 0; }
   display:flex; flex-direction:column; gap:14px; width:70px;
 }
 .spine__i{
+  position:relative;
   display:flex; align-items:center; gap:10px;
   font-family:var(--f-stone); font-size:10px; font-weight:700; letter-spacing:.18em;
   color:var(--ash-dim); transition:color .25s;
@@ -136,16 +137,19 @@ section{ position:relative; padding:clamp(88px,13vw,180px) 0; }
   content:""; width:8px; height:1px; background:currentColor; flex:none;
   transition:width .3s var(--ease-hit);
 }
-/* the label is a flyout — it only appears on hover, so the resting
-   spine never reaches into the text column */
+/* The label must be OUT OF FLOW. As a flex child it still occupied width
+   even at opacity 0, pushing each row's tick right by its own label length —
+   which is how the ticks ended up drawn across the text column. */
 .spine__i span{
+  position:absolute; left:calc(100% + 8px); top:50%;
   font-family:var(--f-note); font-size:9px; letter-spacing:.16em;
-  opacity:0; transform:translateX(-6px); transition:.3s var(--ease-hit); white-space:nowrap;
+  opacity:0; transform:translateY(-50%) translateX(-6px);
+  transition:.3s var(--ease-hit); white-space:nowrap; pointer-events:none;
   background:rgba(8,8,10,.94); padding:4px 8px; border:1px solid rgba(255,59,20,.3);
 }
 .spine__i:hover, .spine__i.is-here{ color:var(--ember); }
 .spine__i:hover::after, .spine__i.is-here::after{ width:22px; }
-.spine__i:hover span{ opacity:1; transform:none; }
+.spine__i:hover span{ opacity:1; transform:translateY(-50%); }
 .spine__i.is-here::before{ text-shadow:0 0 12px rgba(255,59,20,.7); }
 
 /* ═══════════════ SOUND TOGGLE ═══════════════════════════════ */
