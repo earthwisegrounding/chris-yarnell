@@ -293,7 +293,7 @@ section{ position:relative; padding:clamp(88px,13vw,180px) 0; }
    than the gap between paragraphs and reads as a leading bug */
 .thesis__big p{
   font-family:var(--f-street); font-weight:800; text-transform:uppercase;
-  font-size:clamp(26px,5vw,72px); line-height:1.04; letter-spacing:-.012em;
+  font-size:clamp(26px,6.8vw,104px); line-height:1.02; letter-spacing:-.014em;
   margin:0; color:var(--bone);
 }
 .thesis__big .r--alt{ color:var(--ember); }
@@ -348,8 +348,8 @@ section{ position:relative; padding:clamp(88px,13vw,180px) 0; }
   fill:var(--ember); opacity:0; pointer-events:none;
   transition:opacity .34s ease;
 }
-.pad.is-hit .pad__spec{ opacity:.85; transition:opacity .02s; }
-.pad.is-hit .pad__face{ filter:brightness(1.5); }
+.pad.is-hit .pad__spec{ opacity:.3; transition:opacity .02s; }
+.pad.is-hit .pad__face{ filter:brightness(1.95) saturate(1.1); }
 .pad__key{
   fill:var(--ash-dim); font-family:var(--f-note); font-size:15px; letter-spacing:.22em;
   text-anchor:middle; pointer-events:none; transition:fill .2s;
@@ -387,6 +387,14 @@ section{ position:relative; padding:clamp(88px,13vw,180px) 0; }
   background:radial-gradient(ellipse at 34% 22%, #f4d98c, #c99a34 55%, #6e4f17);
 }
 .gpad--kick::before{ width:auto; height:88%; aspect-ratio:1; }
+/* the kick carries the same YRNL medallion the desktop head does */
+.gpad--kick::after{
+  content:"YRNL"; position:absolute; left:50%; top:44%;
+  transform:translate(-50%,-50%); z-index:2;
+  font-family:var(--f-street); font-weight:900; font-size:clamp(17px,5vw,24px);
+  letter-spacing:.01em; color:rgba(13,13,17,.5);
+}
+.gpad--kick span{ transform:translateY(150%); font-size:8px; }
 .gpad span{
   position:relative; z-index:2; font-family:var(--f-note); font-size:9px; font-weight:700;
   letter-spacing:.2em; color:#15130d; text-shadow:0 1px 0 rgba(255,255,255,.22);
@@ -610,7 +618,8 @@ kbd{
 /* ═══════════════ VII. RELIQUARY ═════════════════════════════ */
 .reliquary{ background:var(--void); }
 .reliquary__lede{
-  padding:0 var(--gut); max-width:calc(72ch + var(--gut) * 2); margin:0 0 clamp(30px,4.4vw,54px);
+  padding:0 var(--gut); max-width:calc(68ch + var(--gut) * 2); margin:0 0 clamp(30px,4.4vw,54px);
+  text-wrap:pretty;
   font-size:13px; line-height:1.85; color:var(--ash);
 }
 .reliquary__lede em{ color:var(--gold); }
@@ -802,8 +811,10 @@ body.nose-on [data-nose]::after{
   .tempo{ justify-content:center; }
   .btn{ justify-content:center; }
   /* park it ON the bottom bar so it can't sit on top of a real control */
-  .nose{ right:6px; bottom:1px; width:44px; height:44px; transform:none; }
+  /* docked inside the bar — at 44px its glow straddled the bar's top rule */
+  .nose{ right:10px; bottom:6px; width:34px; height:34px; transform:none; }
   .nose:hover{ transform:none; }
+  .sound{ padding-right:56px; }   /* keep AUDIO centred in what's left */
   .wall__cans .can{ width:44px; height:44px; }
 }
 
