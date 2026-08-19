@@ -7,7 +7,7 @@
 (function () {
   const surf = document.getElementById('wallSurface');
   const cv = document.getElementById('wallCanvas');
-  const prompt = document.getElementById('wallPrompt');
+  const ghostCv = document.getElementById('wallGhosts');
   const clear = document.getElementById('wallClear');
   if (!surf || !cv) return;
 
@@ -30,6 +30,37 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
 
+  /* ── faded tags already on the wall, so nobody starts on a blank page ── */
+  function drawGhosts() {
+    if (!ghostCv) return;
+    const g = ghostCv.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = ghostCv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    ghostCv.width = Math.round(r.width * dpr);
+    ghostCv.height = Math.round(r.height * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, r.width, r.height);
+
+    const tags = [
+      { t: 'STONE CROW', x: .08, y: .26, s: .085, rot: -.06, c: 'rgba(239,231,214,.11)' },
+      { t: 'YRNL', x: .62, y: .74, s: .15, rot: .04, c: 'rgba(255,59,20,.09)' },
+      { t: '696', x: .84, y: .22, s: .1, rot: -.1, c: 'rgba(139,107,255,.1)' }
+    ];
+    tags.forEach(function (tag) {
+      g.save();
+      g.translate(r.width * tag.x, r.height * tag.y);
+      g.rotate(tag.rot);
+      g.font = '900 ' + Math.round(r.height * tag.s) + 'px "Big Shoulders Display", Impact, sans-serif';
+      g.fillStyle = tag.c;
+      g.fillText(tag.t, 0, 0);
+      /* a little overspray around the letters */
+      g.globalAlpha = .5;
+      g.fillText(tag.t, 1.5, 1.5);
+      g.restore();
+    });
+  }
+
   function rgba(hex, a) {
     const n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
@@ -37,8 +68,8 @@
 
   /* one puff of paint */
   function spray(x, y, speed) {
-    const radius = 17 + Math.min(speed * .5, 12);
-    const n = Math.max(10, Math.round(34 - speed * .7));
+    const radius = 17 + Math.min(speed * .4, 10);
+    const n = Math.max(20, Math.round(36 - speed * .5));
     for (let i = 0; i < n; i++) {
       /* two uniforms ≈ a soft bell, weighted to the centre */
       const t = Math.random() * Math.PI * 2;
@@ -104,13 +135,11 @@
   }
 
   surf.addEventListener('pointerdown', function (ev) {
-    if (ev.target.closest('.wall__cans')) return;
     ev.preventDefault();
     surf.setPointerCapture(ev.pointerId);
     painting = true; dwell = 0;
     const p = pos(ev); lx = p.x; ly = p.y; lt = performance.now();
     spray(p.x, p.y, 0);
-    if (prompt) prompt.classList.add('is-gone');
   });
 
   surf.addEventListener('pointermove', function (ev) {
@@ -129,10 +158,12 @@
   surf.addEventListener('pointercancel', stop);
   surf.addEventListener('pointerleave', stop);
 
-  /* cans */
-  surf.querySelectorAll('.can[data-color]').forEach(function (b) {
+  /* cans (they live above the surface now, not inside it) */
+  const cans = document.querySelectorAll('.wall__cans .can');
+  cans.forEach(function (b) {
+    if (!b.dataset.color) return;
     b.addEventListener('click', function () {
-      surf.querySelectorAll('.can').forEach(function (o) { o.classList.remove('is-on'); });
+      cans.forEach(function (o) { o.classList.remove('is-on'); });
       b.classList.add('is-on');
       color = b.dataset.color;
     });
@@ -141,11 +172,12 @@
   if (clear) clear.addEventListener('click', function () {
     ctx.clearRect(0, 0, W, H);
     drips.length = 0;
-    if (prompt) prompt.classList.remove('is-gone');
   });
 
+  function layout() { resize(); drawGhosts(); }
   let rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 160); });
-  resize();
-  setTimeout(resize, 300);
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 160); });
+  layout();
+  setTimeout(layout, 400);   // after the display webfont lands
+  window.addEventListener('load', layout);
 })();

@@ -55,6 +55,8 @@
 
     lost++;
     out.textContent = lost;
+    const last = document.getElementById('lostItem');
+    if (last) last.textContent = '· last seen: ' + k.name;
     out.parentElement.classList.remove('is-bump');
     void out.parentElement.offsetWidth;
     out.parentElement.classList.add('is-bump');
@@ -98,14 +100,6 @@
       ctx.beginPath(); ctx.moveTo(6, -1.4); ctx.lineTo(13, -8); ctx.stroke();
     }
 
-    /* label trailing the throw */
-    if (it.state === 'fly' && it.t < it.dur * .55) {
-      ctx.rotate(-it.rot);
-      ctx.globalAlpha = it.alpha * .8 * (1 - it.t / (it.dur * .55));
-      ctx.font = '700 9px "Space Mono", monospace';
-      ctx.fillStyle = c; ctx.textAlign = 'center';
-      ctx.fillText(it.k.name, 0, -18);
-    }
     ctx.restore();
   }
 

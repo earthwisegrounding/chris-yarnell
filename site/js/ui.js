@@ -37,16 +37,19 @@
 
   /* ─── sound toggle ─────────────────────────────────────────── */
   const sndBtn = document.getElementById('soundToggle');
+  const sndState = document.getElementById('soundState');
+  function setSound(on) {
+    sndBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (sndState) sndState.textContent = on ? 'ON' : 'OFF';
+  }
   if (sndBtn) {
     sndBtn.addEventListener('click', function () {
       if (YRNL.audio.on) {
         YRNL.audio.disable();
-        sndBtn.setAttribute('aria-pressed', 'false');
-        sndBtn.querySelector('.sound__label').innerHTML = 'SUMMON<br>THE GROOVE';
+        setSound(false);
       } else {
         if (!YRNL.audio.enable()) return;
-        sndBtn.setAttribute('aria-pressed', 'true');
-        sndBtn.querySelector('.sound__label').innerHTML = 'SOUND<br>IS LIVE';
+        setSound(true);
         YRNL.strike('crash', .55);
         if (YRNL.rite.playing) YRNL.rite.handover();
       }
@@ -60,10 +63,7 @@
     rite.addEventListener('click', function () {
       /* first press also wakes the audio — it is a user gesture */
       if (!YRNL.audio.on && !YRNL.rite.playing) {
-        if (YRNL.audio.enable() && sndBtn) {
-          sndBtn.setAttribute('aria-pressed', 'true');
-          sndBtn.querySelector('.sound__label').innerHTML = 'SOUND<br>IS LIVE';
-        }
+        if (YRNL.audio.enable() && sndBtn) setSound(true);
       }
       YRNL.rite.toggle();
     });
@@ -105,18 +105,17 @@
       statIO.unobserve(e.target);
       const el = e.target;
       const to = +el.dataset.count;
-      const suf = el.dataset.suffix || '';
-      if (YRNL.reduced || to === 0) { el.textContent = to.toLocaleString() + suf; return; }
+      if (YRNL.reduced || to === 0) { el.textContent = to.toLocaleString(); return; }
       const t0 = performance.now(), dur = 1500;
       (function step(now) {
         const p = Math.min((now - t0) / dur, 1);
         const e2 = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(to * e2).toLocaleString() + (p === 1 ? suf : '');
+        el.textContent = Math.round(to * e2).toLocaleString();
         if (p < 1) requestAnimationFrame(step);
       })(t0);
     });
   }, { threshold: .5 });
-  document.querySelectorAll('.stat b[data-count]').forEach(function (el) { statIO.observe(el); });
+  document.querySelectorAll('.stat [data-count]').forEach(function (el) { statIO.observe(el); });
 
   /* ─── the nose ─────────────────────────────────────────────── */
   const nose = document.getElementById('noseEgg');
@@ -152,6 +151,55 @@
       tRaf = (Math.abs(tx - px) > .1 || Math.abs(ty - py) > .1) ? requestAnimationFrame(tilt) : null;
     }
   }
+
+  /* ─── bar-line grid: ticks at 16ths, accents on the downbeat ─ */
+  (function () {
+    const cv = document.getElementById('barlineCanvas');
+    if (!cv) return;
+    const c = cv.getContext('2d');
+    let W = 0, H = 0, raf = null, vis = false, step = 0;
+
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = cv.getBoundingClientRect();
+      W = r.width; H = r.height;
+      if (!W || !H) return;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    YRNL.bus.on('tick', function (d) { step = d.abs; });
+
+    function draw() {
+      c.clearRect(0, 0, W, H);
+      const gap = 22, n = Math.ceil(W / gap) + 1;
+      for (let i = 0; i < n; i++) {
+        const x = i * gap + .5;
+        const beat = i % 4 === 0, bar = i % 16 === 0;
+        const h = bar ? H * .62 : beat ? H * .34 : H * .16;
+        /* the live 16th walks the grid */
+        const live = !YRNL.reduced && (i % 16) === (((step % 16) + 16) % 16);
+        c.strokeStyle = live ? 'rgba(255,59,20,.95)'
+          : bar ? 'rgba(239,231,214,.34)'
+            : beat ? 'rgba(239,231,214,.2)' : 'rgba(239,231,214,.1)';
+        c.lineWidth = live ? 2 : 1;
+        c.beginPath();
+        c.moveTo(x, (H - h) / 2); c.lineTo(x, (H + h) / 2);
+        c.stroke();
+      }
+      raf = requestAnimationFrame(draw);
+    }
+
+    const io = new IntersectionObserver(function (e) {
+      vis = e[0].isIntersecting;
+      if (vis) { size(); if (!raf) raf = requestAnimationFrame(draw); }
+      else if (raf) { cancelAnimationFrame(raf); raf = null; }
+    }, { threshold: 0 });
+    io.observe(cv);
+
+    let t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(size, 150); });
+    size();
+  })();
 
   /* ─── stop the groove when the tab is hidden ───────────────── */
   document.addEventListener('visibilitychange', function () {

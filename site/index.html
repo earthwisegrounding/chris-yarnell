@@ -39,7 +39,7 @@
 
 <button class="sound" id="soundToggle" aria-pressed="false">
   <span class="sound__viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-  <span class="sound__label">SUMMON<br>THE GROOVE</span>
+  <span class="sound__label">AUDIO <b id="soundState">OFF</b></span>
 </button>
 
 <!-- ═══════════════ I. HERO ═══════════════ -->
@@ -52,14 +52,24 @@
       <span>PACIFIC&nbsp;NORTHWEST</span><b>·</b><span>STONE&nbsp;CROW</span><b>·</b><span>THE&nbsp;INVISIBLE&nbsp;COLLEGE</span>
     </p>
 
-    <div class="hero__plate" data-tilt>
+    <div class="hero__plate" data-tilt data-nose style="--nx:50%;--ny:43%;--ns:7%">
       <div class="hero__plate-glow" aria-hidden="true"></div>
       <img src="img/antlers.jpg" alt="Chris Yarnell holding a pair of caribou antlers up above his head like a crown, standing in a clearing in a leather jacket." width="414" height="414" fetchpriority="high">
-      <svg class="hero__crown" viewBox="0 0 400 200" aria-hidden="true">
-        <path d="M120 190 C122 140 100 118 72 96 C50 79 40 56 44 30 M72 96 C54 92 38 82 30 66 M92 128 C70 128 50 118 38 100 M110 156 C88 160 64 154 48 140"
-              fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        <path d="M280 190 C278 140 300 118 328 96 C350 79 360 56 356 30 M328 96 C346 92 362 82 370 66 M308 128 C330 128 350 118 362 100 M290 156 C312 160 336 154 352 140"
-              fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <svg class="hero__crown" viewBox="0 0 400 400" aria-hidden="true">
+        <g class="hero__astro">
+          <circle cx="200" cy="200" r="192" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 9"/>
+          <circle cx="200" cy="200" r="176" fill="none" stroke="currentColor" stroke-width=".75" opacity=".6"/>
+          <g stroke="currentColor" stroke-width="1">
+            <path d="M200 8 L200 30"/><path d="M200 370 L200 392"/>
+            <path d="M8 200 L30 200"/><path d="M370 200 L392 200"/>
+          </g>
+          <g stroke="currentColor" stroke-width=".75" opacity=".55">
+            <path d="M200 14 L200 26" transform="rotate(30 200 200)"/><path d="M200 14 L200 26" transform="rotate(60 200 200)"/>
+            <path d="M200 14 L200 26" transform="rotate(120 200 200)"/><path d="M200 14 L200 26" transform="rotate(150 200 200)"/>
+            <path d="M200 14 L200 26" transform="rotate(210 200 200)"/><path d="M200 14 L200 26" transform="rotate(240 200 200)"/>
+            <path d="M200 14 L200 26" transform="rotate(300 200 200)"/><path d="M200 14 L200 26" transform="rotate(330 200 200)"/>
+          </g>
+        </g>
       </svg>
     </div>
 
@@ -69,9 +79,11 @@
       <span class="sr-only">Chris Yarnell</span>
     </h1>
 
+    <p class="hero__specimen">SPECIMEN 001 · ANTLERS NOT ISSUED BY THE COLLEGE</p>
+
     <p class="hero__sub">
-      Drummer. Tagger. Keeper of the black dog.<br>
-      <em>Three thousand years ago they'd have built him a fire and asked him what the thunder meant.</em>
+      <span class="hero__sub-a">Drummer. Tagger. Keeper of the black dog.</span>
+      <span class="hero__sub-b">Three thousand years ago they'd have built him a fire and asked him what the thunder meant.</span>
     </p>
 
     <div class="hero__meta">
@@ -83,7 +95,7 @@
     </div>
   </div>
 
-  <a class="hero__scroll" href="#thesis"><span>DESCEND</span><i aria-hidden="true"></i></a>
+  <a class="hero__scroll" href="#thesis"><span>SCROLL</span><i aria-hidden="true"></i></a>
 </header>
 
 <main>
@@ -111,11 +123,9 @@
     </div>
   </div>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>RESPECT THE DRUMMER</span><em>◈</em><span>RESPECT THE DRUMMER</span><em>◈</em><span>RESPECT THE DRUMMER</span><em>◈</em><span>RESPECT THE DRUMMER</span><em>◈</em>
-      <span>RESPECT THE DRUMMER</span><em>◈</em><span>RESPECT THE DRUMMER</span><em>◈</em><span>RESPECT THE DRUMMER</span><em>◈</em><span>RESPECT THE DRUMMER</span><em>◈</em>
-    </div>
+  <div class="barline" aria-hidden="true">
+    <canvas id="barlineCanvas"></canvas>
+    <span class="barline__tag">CASE OPEN · DEPT. OF APPLIED PERCUSSION</span>
   </div>
 </section>
 
@@ -132,7 +142,7 @@
   <div class="kit__stage">
     <canvas class="kit__ripples" id="kitCanvas" aria-hidden="true"></canvas>
 
-    <svg class="kit__svg" id="kitSvg" viewBox="0 0 1000 600" role="group" aria-label="Playable drum kit">
+    <svg class="kit__svg" id="kitSvg" viewBox="0 95 1000 515" role="group" aria-label="Playable drum kit">
       <defs>
         <radialGradient id="gShell" cx="38%" cy="30%">
           <stop offset="0%"  stop-color="#3a3a44"/>
@@ -153,82 +163,108 @@
 
       <!-- hardware -->
       <g class="kit__rig" stroke="#2a2a31" stroke-width="5" stroke-linecap="round" fill="none">
-        <path d="M212 258 L212 470"/><path d="M262 176 L262 470"/>
-        <path d="M786 214 L786 470"/><path d="M706 400 L706 500"/>
-        <path d="M150 470 L274 470"/><path d="M726 470 L846 470"/>
+        <path d="M176 262 L176 486"/><path d="M258 158 L258 486"/>
+        <path d="M806 186 L806 486"/>
+        <path d="M302 382 L302 500"/>
+        <path d="M666 400 L666 506"/><path d="M818 400 L818 506"/>
+        <path d="M128 486 L306 486"/><path d="M744 486 L868 486"/>
+        <path d="M244 500 L360 500"/>
       </g>
 
       <!-- pads -->
       <g class="pads">
         <g class="pad" data-pad="crash" data-key="Q" tabindex="0" role="button" aria-label="Crash cymbal">
-          <ellipse class="pad__hit" cx="262" cy="164" rx="104" ry="27"/>
-          <ellipse class="pad__face" cx="262" cy="164" rx="104" ry="27" fill="url(#gBrass)"/>
-          <ellipse class="pad__spec" cx="262" cy="164" rx="104" ry="27"/>
-          <ellipse cx="262" cy="164" rx="12" ry="4" fill="#3a2a0c"/>
-          <text class="pad__key" x="262" y="120">Q</text>
+          <ellipse class="pad__hit" cx="258" cy="158" rx="106" ry="27"/>
+          <ellipse class="pad__face" cx="258" cy="158" rx="106" ry="27" fill="url(#gBrass)"/>
+          <ellipse class="pad__spec" cx="258" cy="158" rx="106" ry="27"/>
+          <ellipse cx="258" cy="158" rx="13" ry="4" fill="#3a2a0c"/>
+          <text class="pad__key" x="258" y="116">Q</text>
         </g>
 
         <g class="pad" data-pad="hihat" data-key="A" tabindex="0" role="button" aria-label="Hi-hat">
-          <ellipse class="pad__hit" cx="212" cy="248" rx="86" ry="23"/>
-          <ellipse class="pad__face" cx="212" cy="248" rx="86" ry="23" fill="url(#gBrass)"/>
-          <ellipse class="pad__spec" cx="212" cy="248" rx="86" ry="23"/>
-          <text class="pad__key" x="212" y="209">A</text>
+          <ellipse class="pad__hit" cx="176" cy="262" rx="84" ry="22"/>
+          <ellipse class="pad__face" cx="176" cy="262" rx="84" ry="22" fill="url(#gBrass)"/>
+          <ellipse class="pad__spec" cx="176" cy="262" rx="84" ry="22"/>
+          <text class="pad__key" x="176" y="224">A</text>
         </g>
 
         <g class="pad" data-pad="ride" data-key="P" tabindex="0" role="button" aria-label="Ride cymbal">
-          <ellipse class="pad__hit" cx="786" cy="204" rx="116" ry="29"/>
-          <ellipse class="pad__face" cx="786" cy="204" rx="116" ry="29" fill="url(#gBrass)"/>
-          <ellipse class="pad__spec" cx="786" cy="204" rx="116" ry="29"/>
-          <ellipse cx="786" cy="204" rx="22" ry="6" fill="#3a2a0c"/>
-          <text class="pad__key" x="786" y="160">P</text>
+          <ellipse class="pad__hit" cx="806" cy="186" rx="116" ry="29"/>
+          <ellipse class="pad__face" cx="806" cy="186" rx="116" ry="29" fill="url(#gBrass)"/>
+          <ellipse class="pad__spec" cx="806" cy="186" rx="116" ry="29"/>
+          <ellipse cx="806" cy="186" rx="22" ry="6" fill="#3a2a0c"/>
+          <text class="pad__key" x="806" y="142">P</text>
         </g>
 
         <g class="pad" data-pad="tom1" data-key="F" tabindex="0" role="button" aria-label="Rack tom one">
-          <path class="pad__body" d="M362 286 L362 322 A70 27 0 0 0 502 322 L502 286 Z" fill="url(#gShell)"/>
-          <ellipse class="pad__hit" cx="432" cy="286" rx="70" ry="27"/>
-          <ellipse class="pad__face" cx="432" cy="286" rx="70" ry="27" fill="url(#gHead)"/>
-          <ellipse class="pad__spec" cx="432" cy="286" rx="70" ry="27"/>
-          <text class="pad__key" x="432" y="248">F</text>
+          <path class="pad__body" d="M354 262 L354 306 A70 27 0 0 0 494 306 L494 262 Z" fill="url(#gShell)"/>
+          <ellipse class="pad__hit" cx="424" cy="262" rx="70" ry="27"/>
+          <ellipse class="pad__face" cx="424" cy="262" rx="70" ry="27" fill="url(#gHead)"/>
+          <ellipse cx="424" cy="262" rx="70" ry="27" fill="none" stroke="#0a0a0d" stroke-width="2.5" opacity=".5"/>
+          <ellipse class="pad__spec" cx="424" cy="262" rx="70" ry="27"/>
+          <text class="pad__key" x="424" y="222">F</text>
         </g>
 
         <g class="pad" data-pad="tom2" data-key="J" tabindex="0" role="button" aria-label="Rack tom two">
-          <path class="pad__body" d="M498 292 L498 330 A74 28 0 0 0 646 330 L646 292 Z" fill="url(#gShell)"/>
-          <ellipse class="pad__hit" cx="572" cy="292" rx="74" ry="28"/>
-          <ellipse class="pad__face" cx="572" cy="292" rx="74" ry="28" fill="url(#gHead)"/>
-          <ellipse class="pad__spec" cx="572" cy="292" rx="74" ry="28"/>
-          <text class="pad__key" x="572" y="252">J</text>
+          <path class="pad__body" d="M500 268 L500 314 A74 28 0 0 0 648 314 L648 268 Z" fill="url(#gShell)"/>
+          <ellipse class="pad__hit" cx="574" cy="268" rx="74" ry="28"/>
+          <ellipse class="pad__face" cx="574" cy="268" rx="74" ry="28" fill="url(#gHead)"/>
+          <ellipse cx="574" cy="268" rx="74" ry="28" fill="none" stroke="#0a0a0d" stroke-width="2.5" opacity=".5"/>
+          <ellipse class="pad__spec" cx="574" cy="268" rx="74" ry="28"/>
+          <text class="pad__key" x="574" y="226">J</text>
         </g>
 
         <g class="pad" data-pad="snare" data-key="S" tabindex="0" role="button" aria-label="Snare drum">
-          <path class="pad__body" d="M244 386 L244 434 A84 31 0 0 0 412 434 L412 386 Z" fill="url(#gShell)"/>
-          <ellipse class="pad__hit" cx="328" cy="386" rx="84" ry="31"/>
-          <ellipse class="pad__face" cx="328" cy="386" rx="84" ry="31" fill="url(#gHead)"/>
-          <ellipse class="pad__spec" cx="328" cy="386" rx="84" ry="31"/>
-          <text class="pad__key" x="328" y="345">S</text>
+          <path class="pad__body" d="M218 382 L218 434 A84 31 0 0 0 386 434 L386 382 Z" fill="url(#gShell)"/>
+          <ellipse class="pad__hit" cx="302" cy="382" rx="84" ry="31"/>
+          <ellipse class="pad__face" cx="302" cy="382" rx="84" ry="31" fill="url(#gHead)"/>
+          <ellipse cx="302" cy="382" rx="84" ry="31" fill="none" stroke="#0a0a0d" stroke-width="3" opacity=".5"/>
+          <ellipse class="pad__spec" cx="302" cy="382" rx="84" ry="31"/>
+          <text class="pad__key" x="302" y="338">S</text>
         </g>
 
         <g class="pad" data-pad="floor" data-key="K" tabindex="0" role="button" aria-label="Floor tom">
-          <path class="pad__body" d="M614 402 L614 476 A92 34 0 0 0 798 476 L798 402 Z" fill="url(#gShell)"/>
-          <ellipse class="pad__hit" cx="706" cy="402" rx="92" ry="34"/>
-          <ellipse class="pad__face" cx="706" cy="402" rx="92" ry="34" fill="url(#gHead)"/>
-          <ellipse class="pad__spec" cx="706" cy="402" rx="92" ry="34"/>
-          <text class="pad__key" x="706" y="358">K</text>
+          <path class="pad__body" d="M650 400 L650 478 A92 34 0 0 0 834 478 L834 400 Z" fill="url(#gShell)"/>
+          <ellipse class="pad__hit" cx="742" cy="400" rx="92" ry="34"/>
+          <ellipse class="pad__face" cx="742" cy="400" rx="92" ry="34" fill="url(#gHead)"/>
+          <ellipse cx="742" cy="400" rx="92" ry="34" fill="none" stroke="#0a0a0d" stroke-width="3" opacity=".5"/>
+          <ellipse class="pad__spec" cx="742" cy="400" rx="92" ry="34"/>
+          <text class="pad__key" x="742" y="354">K</text>
         </g>
 
         <g class="pad pad--kick" data-pad="kick" data-key="SPACE" tabindex="0" role="button" aria-label="Kick drum">
-          <circle class="pad__hit" cx="500" cy="452" r="122"/>
-          <circle cx="500" cy="452" r="122" fill="url(#gShell)"/>
-          <circle class="pad__face" cx="500" cy="452" r="102" fill="url(#gHead)"/>
-          <circle class="pad__spec" cx="500" cy="452" r="102"/>
+          <circle class="pad__hit" cx="500" cy="448" r="120"/>
+          <circle cx="500" cy="448" r="120" fill="url(#gShell)"/>
+          <circle class="pad__face" cx="500" cy="448" r="100" fill="url(#gHead)"/>
+          <circle cx="500" cy="448" r="100" fill="none" stroke="#0a0a0d" stroke-width="3" opacity=".5"/>
+          <circle class="pad__spec" cx="500" cy="448" r="100"/>
+          <!-- a real head: batter ring, offset brand plate, one off-axis sigil -->
           <g class="kick__mark" aria-hidden="true">
-            <circle cx="500" cy="452" r="70" fill="none" stroke="#0d0d11" stroke-width="2" opacity=".55"/>
-            <path d="M500 396 L512 452 L500 508 L488 452 Z" fill="#0d0d11" opacity=".62"/>
-            <path d="M444 452 L500 440 L556 452 L500 464 Z" fill="#0d0d11" opacity=".62"/>
+            <circle cx="500" cy="448" r="82" fill="none" stroke="#0d0d11" stroke-width="1.5" opacity=".3"/>
+            <g opacity=".62" transform="translate(536 404) rotate(-13)">
+              <circle cx="0" cy="0" r="26" fill="none" stroke="#0d0d11" stroke-width="1.5"/>
+              <path d="M0 -26 C-9 -12 -9 12 0 26 C9 12 9 -12 0 -26 Z" fill="#0d0d11"/>
+              <path d="M-26 0 C-12 -7 12 -7 26 0 C12 7 -12 7 -26 0 Z" fill="#0d0d11"/>
+            </g>
+            <text x="470" y="492" fill="#0d0d11" opacity=".55" text-anchor="middle"
+                  font-family="Cinzel, Georgia, serif" font-weight="900" font-size="19" letter-spacing="4">STONE CROW</text>
           </g>
-          <text class="pad__key pad__key--kick" x="500" y="600">SPACE</text>
+          <text class="pad__key pad__key--kick" x="500" y="596">SPACE</text>
         </g>
       </g>
     </svg>
+
+    <!-- touch layout: the kit rendered as eight real targets -->
+    <div class="padgrid" id="padGrid" role="group" aria-label="Playable drum kit">
+      <button class="gpad gpad--cym" data-pad="crash" aria-label="Crash cymbal"><span>CRASH</span></button>
+      <button class="gpad gpad--cym" data-pad="ride"  aria-label="Ride cymbal"><span>RIDE</span></button>
+      <button class="gpad gpad--cym" data-pad="hihat" aria-label="Hi-hat"><span>HI-HAT</span></button>
+      <button class="gpad" data-pad="snare" aria-label="Snare drum"><span>SNARE</span></button>
+      <button class="gpad" data-pad="tom1"  aria-label="Rack tom one"><span>TOM I</span></button>
+      <button class="gpad" data-pad="tom2"  aria-label="Rack tom two"><span>TOM II</span></button>
+      <button class="gpad" data-pad="floor" aria-label="Floor tom"><span>FLOOR</span></button>
+      <button class="gpad gpad--kick" data-pad="kick" aria-label="Kick drum"><span>KICK</span></button>
+    </div>
   </div>
 
   <div class="kit__controls">
@@ -260,21 +296,21 @@
     </figure>
 
     <figure class="plate">
-      <div class="plate__frame"><img src="img/foo-lion.jpg" alt="Chris leaning on a large stone guardian lion sculpture in a garden pavilion, goggles pushed up on his head." loading="lazy" width="414" height="414"></div>
+      <div class="plate__frame" data-nose style="--nx:55%;--ny:27%"><img src="img/foo-lion.jpg" alt="Chris leaning on a large stone guardian lion sculpture in a garden pavilion, goggles pushed up on his head." loading="lazy" width="414" height="414"></div>
       <figcaption><span class="plate__num">PLATE II</span><b>THE GUARDIAN LION</b><p>Stone lions are placed at thresholds to keep things out. This one let him sit down. Draw your own conclusions.</p></figcaption>
     </figure>
 
     <figure class="plate">
-      <div class="plate__frame"><img src="img/antlers.jpg" alt="Chris holding caribou antlers above his head like a crown in a clearing." loading="lazy" width="414" height="414"></div>
+      <div class="plate__frame" data-nose style="--nx:50%;--ny:40%"><img src="img/antlers.jpg" alt="Chris holding caribou antlers above his head like a crown in a clearing." loading="lazy" width="414" height="414"></div>
       <figcaption><span class="plate__num">PLATE III</span><b>THE ANTLER CROWN</b><p>Recovered from the treeline. Worn without ceremony — which is precisely how you know it fit.</p></figcaption>
     </figure>
 
     <figure class="plate plate--wide">
-      <div class="plate__frame"><img src="img/sixninesix.jpg" alt="Chris in a robe holding up three numbered cards reading six, nine, six." loading="lazy" width="414" height="414"></div>
+      <div class="plate__frame" data-nose style="--nx:50%;--ny:31%"><img src="img/sixninesix.jpg" alt="Chris in a robe holding up three numbered cards reading six, nine, six." loading="lazy" width="414" height="414"></div>
       <figcaption><span class="plate__num">PLATE IV</span><b>SIX · NINE · SIX</b><p>Off by one. On purpose. The Meme-o-mancer does not summon anything he cannot also make laugh. Numerology is a joke that takes itself seriously; this is the correction.</p></figcaption>
     </figure>
 
-    <figure class="plate">
+    <figure class="plate plate--contain">
       <div class="plate__frame"><img src="img/cthulhu-santa.jpg" alt="An illustration of a tentacle-faced creature in a Santa hat on a red snowflake background." loading="lazy" width="414" height="414"></div>
       <figcaption><span class="plate__num">PLATE V</span><b>THE YULE THING</b><p>It sees you when you're sleeping. It knows when you're awake. Filed under seasonal horrors — endorsed, framed, re-gifted annually.</p></figcaption>
     </figure>
@@ -285,11 +321,11 @@
     </figure>
 
     <figure class="plate">
-      <div class="plate__frame"><img src="img/maraca.jpg" alt="Chris reclining in a black jacket holding a single red maraca aloft." loading="lazy" width="414" height="414"></div>
+      <div class="plate__frame" data-nose style="--nx:52%;--ny:33%"><img src="img/maraca.jpg" alt="Chris reclining in a black jacket holding a single red maraca aloft." loading="lazy" width="414" height="414"></div>
       <figcaption><span class="plate__num">PLATE VII</span><b>THE LESSER RATTLE</b><p>The shaman's rattle, the child's toy and the studio shaker are the same object wearing three job titles. He knows this. He uses all three.</p></figcaption>
     </figure>
 
-    <figure class="plate plate--dark">
+    <figure class="plate plate--dark plate--contain">
       <div class="plate__frame"><img src="img/show-poster.jpg" alt="A black and white gig poster reading Stone Crow, Friday July 1st, with Vs. The World, Blood Hunger and Throw Back." loading="lazy" width="414" height="414"></div>
       <figcaption><span class="plate__num">PLATE VIII</span><b>THE SUMMONS</b><p>Friday. Four names on the bill. One of them has a crow in it, and the crow keeps time. Note that the drummer's name appears on no poster ever printed — an oversight this document exists to correct.</p></figcaption>
     </figure>
@@ -305,7 +341,7 @@
   </div>
 
   <div class="cury__grid">
-    <div class="cury__portrait">
+    <div class="cury__portrait" data-nose style="--nx:73%;--ny:55%;--ns:9%">
       <div class="cury__halo" aria-hidden="true"></div>
       <img src="img/cury.jpg" alt="Chris in a beanie in a car with Cury, his black and tan dog, leaning against his shoulder." loading="lazy" width="414" height="414">
       <span class="cury__tag" aria-hidden="true">GOOD&nbsp;BOY</span>
@@ -323,7 +359,7 @@
 
       <div class="fetch">
         <button class="btn btn--ghost" id="throwBtn">THROW THE FRISBEE</button>
-        <p class="fetch__count">LOST TO THE VOID: <output id="lostCount">0</output></p>
+        <p class="fetch__count">LOST TO THE VOID: <output id="lostCount">0</output><span class="fetch__last" id="lostItem"></span></p>
       </div>
     </div>
   </div>
@@ -339,17 +375,18 @@
   </div>
   <p class="wall__lede">Drag to spray. It isn't vandalism if the wall was already ugly.</p>
 
+  <div class="wall__cans" role="group" aria-label="Paint colour">
+    <button class="can is-on" data-color="#FF3B14" style="--c:#FF3B14" aria-label="Ember red"></button>
+    <button class="can" data-color="#EFE7D6" style="--c:#EFE7D6" aria-label="Bone white"></button>
+    <button class="can" data-color="#8B6BFF" style="--c:#8B6BFF" aria-label="Spirit violet"></button>
+    <button class="can" data-color="#D9A441" style="--c:#D9A441" aria-label="Ritual gold"></button>
+    <button class="can" data-color="#3BE0A0" style="--c:#3BE0A0" aria-label="Acid green"></button>
+    <button class="can can--clear" id="wallClear" aria-label="Clear the wall">✕</button>
+  </div>
+
   <div class="wall__surface" id="wallSurface">
+    <canvas id="wallGhosts" aria-hidden="true"></canvas>
     <canvas id="wallCanvas" aria-label="Spray paint canvas. Drag to paint."></canvas>
-    <p class="wall__prompt" id="wallPrompt">— DRAG HERE —</p>
-    <div class="wall__cans" role="group" aria-label="Paint colour">
-      <button class="can is-on" data-color="#FF3B14" style="--c:#FF3B14" aria-label="Ember red"></button>
-      <button class="can" data-color="#EFE7D6" style="--c:#EFE7D6" aria-label="Bone white"></button>
-      <button class="can" data-color="#8B6BFF" style="--c:#8B6BFF" aria-label="Spirit violet"></button>
-      <button class="can" data-color="#D9A441" style="--c:#D9A441" aria-label="Ritual gold"></button>
-      <button class="can" data-color="#3BE0A0" style="--c:#3BE0A0" aria-label="Acid green"></button>
-      <button class="can can--clear" id="wallClear" aria-label="Clear the wall">✕</button>
-    </div>
   </div>
 </section>
 
@@ -364,13 +401,13 @@
 
   <div class="relics">
     <figure class="relic"><img src="img/clown-wide.jpg" alt="Chris grinning wildly, holding a novelty prop with two red foam spheres." loading="lazy"><figcaption>TWO NOSES. ESCALATION.</figcaption></figure>
-    <figure class="relic"><img src="img/two-dogs.jpg" alt="Chris laughing on a couch holding two small dogs, one in each arm." loading="lazy"><figcaption>TWO SMALL DOGS · ONE LARGE GRIN</figcaption></figure>
-    <figure class="relic"><img src="img/beach-crew.jpg" alt="Chris pulling a face in a windswept beach selfie with two other people in winter coats." loading="lazy"><figcaption>THE COAST CREW · WIND UNDEFEATED</figcaption></figure>
-    <figure class="relic"><img src="img/mayhem.jpg" alt="Chris leaning against a concrete wall in sunglasses and a red cap, head tipped back." loading="lazy"><figcaption>REPOSE, WITH SUNGLASSES</figcaption></figure>
-    <figure class="relic"><img src="img/emerald-downs.jpg" alt="Close-up of Chris grinning in oversized sunglasses and a green Emerald Downs cap." loading="lazy"><figcaption>EMERALD DOWNS · EYEWEAR ACQUIRED</figcaption></figure>
-    <figure class="relic"><img src="img/pasta.jpg" alt="Chris at a picnic table making a chef's kiss gesture over a plate of pasta." loading="lazy"><figcaption>CHEF'S KISS · PICNIC DIVISION</figcaption></figure>
-    <figure class="relic"><img src="img/windswept.jpg" alt="Windblown beach selfie of Chris with another person in a hooded coat." loading="lazy"><figcaption>SALT AIR · STRUCTURAL HAIR</figcaption></figure>
-    <figure class="relic"><img src="img/ocean.jpg" alt="Chris in a leather jacket beside another person on a grey beach with the ocean behind." loading="lazy"><figcaption>GREY WATER · GOOD COMPANY</figcaption></figure>
+    <figure class="relic" data-nose style="--nx:42%;--ny:30%"><img src="img/two-dogs.jpg" alt="Chris laughing on a couch holding two small dogs, one in each arm." loading="lazy"><figcaption>TWO SMALL DOGS · ONE LARGE GRIN</figcaption></figure>
+    <figure class="relic" data-nose style="--nx:44%;--ny:33%"><img src="img/beach-crew.jpg" alt="Chris pulling a face in a windswept beach selfie with two other people in winter coats." loading="lazy"><figcaption>THE COAST CREW · WIND UNDEFEATED</figcaption></figure>
+    <figure class="relic" data-nose style="--nx:50%;--ny:28%"><img src="img/mayhem.jpg" alt="Chris leaning against a concrete wall in sunglasses and a red cap, head tipped back." loading="lazy"><figcaption>REPOSE, WITH SUNGLASSES</figcaption></figure>
+    <figure class="relic" data-nose style="--nx:45%;--ny:56%"><img src="img/emerald-downs.jpg" alt="Close-up of Chris grinning in oversized sunglasses and a green Emerald Downs cap." loading="lazy"><figcaption>EMERALD DOWNS · EYEWEAR ACQUIRED</figcaption></figure>
+    <figure class="relic" data-nose style="--nx:40%;--ny:31%"><img src="img/pasta.jpg" alt="Chris at a picnic table making a chef's kiss gesture over a plate of pasta." loading="lazy"><figcaption>CHEF'S KISS · PICNIC DIVISION</figcaption></figure>
+    <figure class="relic" data-nose style="--nx:26%;--ny:42%"><img src="img/windswept.jpg" alt="Windblown beach selfie of Chris with another person in a hooded coat." loading="lazy"><figcaption>SALT AIR · STRUCTURAL HAIR</figcaption></figure>
+    <figure class="relic" data-nose style="--nx:27%;--ny:38%"><img src="img/ocean.jpg" alt="Chris in a leather jacket beside another person on a grey beach with the ocean behind." loading="lazy"><figcaption>GREY WATER · GOOD COMPANY</figcaption></figure>
     <figure class="relic"><img src="img/clown-couch.jpg" alt="Chris on a couch in a flannel shirt and leopard-print cap wearing a red clown nose." loading="lazy"><figcaption>THE NOSE, DOMESTIC</figcaption></figure>
     <figure class="relic"><img src="img/clown-thumbsup.jpg" alt="Chris in a garage in a wig and red clown nose giving a thumbs up next to a large number 69." loading="lazy"><figcaption>THE NOSE ENDORSES THIS</figcaption></figure>
     <figure class="relic"><img src="img/clown-licorice.jpg" alt="Chris in a red clown nose holding up a bag of red licorice." loading="lazy"><figcaption>THE NOSE, WITH TRIBUTE</figcaption></figure>
@@ -386,15 +423,23 @@
   </div>
 
   <div class="ledger__grid">
-    <div class="stat"><b data-count="10000" data-suffix="+">0</b><span>HOURS BEHIND THE KIT<i>conservative estimate</i></span></div>
-    <div class="stat"><b data-count="0">0</b><span>FRISBEES RETURNED BY CURY<i>all time</i></span></div>
-    <div class="stat"><b data-count="94" data-suffix=" dB">0</b><span>FORGIVEN BY THE NEIGHBOURS<i>weekly average</i></span></div>
-    <div class="stat stat--wide"><b class="stat__word">PENDING</b><span>RESPECT RECEIVED<i>see: this website</i></span></div>
-    <div class="stat stat--wide stat--fire"><b class="stat__word">ALL OF IT</b><span>RESPECT OWED<i>payable immediately</i></span></div>
+    <div class="stat"><b><span data-count="10000">0</span><u>+</u></b><span>HOURS BEHIND THE KIT<i>conservative estimate</i></span></div>
+    <div class="stat"><b><span data-count="0">0</span></b><span>FRISBEES RETURNED BY CURY<i>all time</i></span></div>
+    <div class="stat"><b><span data-count="94">0</span><u>dB</u></b><span>TOLERATED BY THE NEIGHBOURS<i>weekly average</i></span></div>
+    <div class="stat stat--half">
+      <b class="stat__word">PENDING</b>
+      <span>RESPECT RECEIVED<i>see: this website</i></span>
+      <em class="stat__stamp">UNSETTLED</em>
+    </div>
+    <div class="stat stat--half stat--fire">
+      <b class="stat__word">ALL OF IT</b>
+      <span>RESPECT OWED<i>payable immediately</i></span>
+      <em class="stat__stamp stat__stamp--due">DUE NOW</em>
+    </div>
   </div>
 
   <blockquote class="closer">
-    <p>The frontman is a job. The drummer is a <b>condition</b>.</p>
+    <p>The frontman is a job.<br>The drummer is <b>a condition</b>.</p>
     <p class="closer__sub">You can replace a voice. You cannot replace the thing the room is standing on.</p>
   </blockquote>
 </section>

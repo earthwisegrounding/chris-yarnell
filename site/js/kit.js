@@ -32,20 +32,27 @@
     measure();
   }
 
-  /* map each pad's SVG centre into canvas-space pixels */
+  /* Two layouts share one pad set: the SVG kit on pointer-sized screens
+     and the touch grid on small ones. Only one is ever laid out, so we
+     measure whichever currently has a box. */
   function measure() {
     const box = cv.getBoundingClientRect();
     for (const name in pads) {
       const p = pads[name];
-      const b = p.el.getBoundingClientRect();
-      p.x = b.left + b.width / 2 - box.left;
-      p.y = b.top + b.height / 2 - box.top;
-      p.w = b.width;
+      for (let i = 0; i < p.els.length; i++) {
+        const b = p.els[i].getBoundingClientRect();
+        if (!b.width && !b.height) continue;          // display:none layout
+        p.x = b.left + b.width / 2 - box.left;
+        p.y = b.top + b.height / 2 - box.top;
+        p.w = b.width;
+        break;
+      }
     }
   }
 
-  svg.querySelectorAll('.pad').forEach(function (el) {
-    pads[el.dataset.pad] = { el: el, x: 0, y: 0, w: 60 };
+  document.querySelectorAll('[data-pad]').forEach(function (el) {
+    const n = el.dataset.pad;
+    (pads[n] || (pads[n] = { els: [], x: 0, y: 0, w: 60 })).els.push(el);
   });
 
   /* ─── striking ─────────────────────────────────────────────── */
@@ -57,11 +64,15 @@
   YRNL.bus.on('hit', function (e) {
     const p = pads[e.pad];
     if (!p) return;
-    p.el.classList.remove('is-hit');
-    void p.el.offsetWidth;                    // restart the flash
-    p.el.classList.add('is-hit');
+    p.els.forEach(function (el) {
+      el.classList.remove('is-hit');
+      void el.offsetWidth;                    // restart the flash
+      el.classList.add('is-hit');
+    });
     clearTimeout(p.tid);
-    p.tid = setTimeout(function () { p.el.classList.remove('is-hit'); }, 190);
+    p.tid = setTimeout(function () {
+      p.els.forEach(function (el) { el.classList.remove('is-hit'); });
+    }, 190);
 
     if (!visible || YRNL.reduced) return;
     const c = COL[e.pad] || COL.snare;
@@ -85,6 +96,25 @@
     hit(g.dataset.pad, .8 + Math.random() * .2);
   });
 
+  /* touch grid */
+  const grid = document.getElementById('padGrid');
+  if (grid) {
+    grid.addEventListener('pointerdown', function (ev) {
+      const b = ev.target.closest('.gpad');
+      if (!b) return;
+      ev.preventDefault();
+      hit(b.dataset.pad, .85 + Math.random() * .15);
+    });
+    /* keyboard activation of a focused pad (pointerdown never fires) */
+    grid.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const b = ev.target.closest('.gpad');
+      if (!b) return;
+      ev.preventDefault();
+      hit(b.dataset.pad, 1);
+    });
+  }
+
   /* drag across the kit to play it like a stick */
   let dragging = false, lastPad = null;
   svg.addEventListener('pointerdown', function () { dragging = true; });
@@ -103,6 +133,8 @@
   window.addEventListener('keydown', function (ev) {
     const tag = (ev.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea') return;
+    /* a focused pad handles its own Enter/Space — don't double-strike */
+    if (ev.target.closest && ev.target.closest('.gpad,.pad')) return;
     const pad = KEYS[ev.key.toLowerCase()];
     if (!pad) return;
     ev.preventDefault();
