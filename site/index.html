@@ -111,8 +111,9 @@
   <div class="thesis__grid">
     <blockquote class="thesis__big">
       <p class="r"><span>Everybody</span> <span>watches</span> <span>the</span> <span>singer.</span></p>
-      <p class="r r--alt"><span>Nobody</span> <span>notices</span> <span>the</span> <span>room</span> <span>is</span> <span>breathing</span> <span>in</span> <span>4/4</span></p>
-      <p class="r"><span>because</span> <span>one</span> <span>guy</span> <span>decided</span> <span>it</span> <span>should.</span></p>
+      <p class="r r--alt"><span>Nobody</span> <span>notices</span> <span>the</span> <span>room</span></p>
+      <p class="r r--alt"><span>is</span> <span>breathing</span> <span>in</span> <span>4/4</span> <span>because</span></p>
+      <p class="r"><span>one</span> <span>guy</span> <span>decided</span> <span>it</span> <span>should.</span></p>
     </blockquote>
 
     <div class="thesis__notes">
@@ -137,7 +138,7 @@
     <span class="sect-head__rule" aria-hidden="true"></span>
   </div>
 
-  <p class="kit__lede">Eight surfaces. One nervous system.<br><b>Hit something.</b></p>
+  <p class="kit__lede">Eight surfaces.<br><b>Hit something.</b></p>
 
   <div class="kit__stage">
     <canvas class="kit__ripples" id="kitCanvas" aria-hidden="true"></canvas>
@@ -238,16 +239,19 @@
           <circle class="pad__face" cx="500" cy="448" r="100" fill="url(#gHead)"/>
           <circle cx="500" cy="448" r="100" fill="none" stroke="#0a0a0d" stroke-width="3" opacity=".5"/>
           <circle class="pad__spec" cx="500" cy="448" r="100"/>
-          <!-- a real head: batter ring, offset brand plate, one off-axis sigil -->
+          <!-- a real head: batter ring, a hand-sprayed tag off-axis, brand plate -->
           <g class="kick__mark" aria-hidden="true">
-            <circle cx="500" cy="448" r="82" fill="none" stroke="#0d0d11" stroke-width="1.5" opacity=".3"/>
-            <g opacity=".62" transform="translate(536 404) rotate(-13)">
-              <circle cx="0" cy="0" r="26" fill="none" stroke="#0d0d11" stroke-width="1.5"/>
-              <path d="M0 -26 C-9 -12 -9 12 0 26 C9 12 9 -12 0 -26 Z" fill="#0d0d11"/>
-              <path d="M-26 0 C-12 -7 12 -7 26 0 C12 7 -12 7 -26 0 Z" fill="#0d0d11"/>
+            <circle cx="500" cy="448" r="84" fill="none" stroke="#0d0d11" stroke-width="1.5" opacity=".26"/>
+            <!-- the YRNL tag, same mark that's sprayed on the wall -->
+            <g transform="translate(500 432) rotate(-7)" fill="none" stroke="#0d0d11"
+               stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".5">
+              <path d="M-62 -20 L-48 4 L-34 -20 M-48 4 L-48 22"/>
+              <path d="M-18 22 L-18 -20 L2 -20 A13 13 0 0 1 2 4 L-18 4 M-6 4 L6 22"/>
+              <path d="M22 22 L22 -20 L48 22 L48 -20"/>
+              <path d="M62 -20 L62 22 L84 22"/>
             </g>
-            <text x="470" y="492" fill="#0d0d11" opacity=".55" text-anchor="middle"
-                  font-family="Cinzel, Georgia, serif" font-weight="900" font-size="19" letter-spacing="4">STONE CROW</text>
+            <text x="500" y="500" fill="#0d0d11" opacity=".42" text-anchor="middle"
+                  font-family="Cinzel, Georgia, serif" font-weight="900" font-size="15" letter-spacing="3.5">STONE CROW</text>
           </g>
           <text class="pad__key pad__key--kick" x="500" y="596">SPACE</text>
         </g>
@@ -344,7 +348,6 @@
     <div class="cury__portrait" data-nose style="--nx:73%;--ny:55%;--ns:9%">
       <div class="cury__halo" aria-hidden="true"></div>
       <img src="img/cury.jpg" alt="Chris in a beanie in a car with Cury, his black and tan dog, leaning against his shoulder." loading="lazy" width="414" height="414">
-      <span class="cury__tag" aria-hidden="true">GOOD&nbsp;BOY</span>
     </div>
 
     <div class="cury__copy">
@@ -469,7 +472,7 @@
 </footer>
 
 <!-- floating easter egg -->
-<button class="nose" id="noseEgg" aria-label="Toggle the nose" title="?"></button>
+<button class="nose" id="noseEgg" aria-label="Toggle the nose" title="The nose"></button>
 
 <script src="js/audio.js"></script>
 <script src="js/hero.js"></script>

@@ -77,7 +77,9 @@
     if (!visible || YRNL.reduced) return;
     const c = COL[e.pad] || COL.snare;
     const v = e.vel == null ? 1 : e.vel;
-    waves.push({ x: p.x, y: p.y, r: p.w * .3, max: p.w * (1.5 + v * 1.4), a: .6 * v, c: c, lw: 2 });
+    /* keep the bloom close to the drum — wide thin rings read as a stray
+       debug overlay rather than resonance */
+    waves.push({ x: p.x, y: p.y, r: p.w * .34, max: p.w * (.7 + v * .55), a: .85 * v, c: c, lw: 2.6 });
     if (waves.length > 40) waves.shift();
 
     const n = Math.round(10 * v);
@@ -161,13 +163,13 @@
 
     for (let i = waves.length - 1; i >= 0; i--) {
       const w = waves[i];
-      w.r += (w.max - w.r) * .12;
-      w.a *= .93;
-      if (w.a < .01) { waves.splice(i, 1); continue; }
+      w.r += (w.max - w.r) * .16;
+      w.a *= .88;
+      if (w.a < .02) { waves.splice(i, 1); continue; }
       ctx.beginPath();
       ctx.ellipse(w.x, w.y, w.r, w.r * .42, 0, 0, 6.284);
       ctx.strokeStyle = 'rgba(' + w.c[0] + ',' + w.c[1] + ',' + w.c[2] + ',' + w.a + ')';
-      ctx.lineWidth = w.lw;
+      ctx.lineWidth = w.lw * Math.max(w.a, .15);
       ctx.stroke();
     }
 

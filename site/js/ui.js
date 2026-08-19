@@ -119,6 +119,16 @@
 
   /* ─── the nose ─────────────────────────────────────────────── */
   const nose = document.getElementById('noseEgg');
+  /* only offer it once the Reliquary has introduced the running gag */
+  const relq = document.getElementById('reliquary');
+  if (nose && relq) {
+    const noseIO = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      document.body.classList.add('nose-found');
+      noseIO.disconnect();
+    }, { threshold: .1 });
+    noseIO.observe(relq);
+  }
   if (nose) {
     nose.addEventListener('click', function () {
       const on = document.body.classList.toggle('nose-on');

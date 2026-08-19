@@ -42,11 +42,19 @@
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, r.width, r.height);
 
+    /* marks in all four quadrants so the wall reads as already-used at any
+       scroll position; x is a CENTRE, so nothing runs off the right edge */
     const tags = [
-      { t: 'STONE CROW', x: .08, y: .26, s: .085, rot: -.06, c: 'rgba(239,231,214,.11)' },
-      { t: 'YRNL', x: .62, y: .74, s: .15, rot: .04, c: 'rgba(255,59,20,.09)' },
-      { t: '696', x: .84, y: .22, s: .1, rot: -.1, c: 'rgba(139,107,255,.1)' }
+      { t: 'STONE CROW', x: .22, y: .22, s: .085, rot: -.05, c: 'rgba(239,231,214,.11)' },
+      { t: 'YRNL', x: .70, y: .70, s: .155, rot: .04, c: 'rgba(255,59,20,.10)' },
+      { t: '696', x: .84, y: .24, s: .10, rot: -.09, c: 'rgba(139,107,255,.10)' },
+      { t: 'CY', x: .12, y: .74, s: .13, rot: .07, c: 'rgba(239,231,214,.075)' },
+      { t: 'KEEP TIME', x: .44, y: .88, s: .055, rot: -.02, c: 'rgba(217,164,65,.09)' },
+      { t: '4/4', x: .50, y: .44, s: .07, rot: .1, c: 'rgba(239,231,214,.06)' },
+      { t: 'NO ENCORES', x: .30, y: .52, s: .045, rot: -.03, c: 'rgba(255,59,20,.07)' }
     ];
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
     tags.forEach(function (tag) {
       g.save();
       g.translate(r.width * tag.x, r.height * tag.y);
