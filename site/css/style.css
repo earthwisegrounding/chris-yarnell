@@ -359,26 +359,33 @@ section{ position:relative; padding:clamp(88px,13vw,180px) 0; }
 /* ── touch pad grid (shown instead of the SVG kit on small screens) ── */
 .padgrid{ display:none; }
 .gpad{
-  position:relative; aspect-ratio:1.35; border:1px solid rgba(239,231,214,.14);
+  position:relative; aspect-ratio:1.72; border:1px solid rgba(239,231,214,.14);
   background:radial-gradient(circle at 40% 32%, #2a2a32, #131318 70%);
   display:grid; place-items:center; overflow:hidden;
   transition:border-color .2s; touch-action:manipulation;
 }
+/* aspect-ratio, not inset — inset on a 1.35 tile made these read as eggs.
+   A drum head seen from above is a wide ellipse; the kick is a circle. */
 .gpad::before{
-  content:""; position:absolute; inset:14% 12%; border-radius:50%;
-  background:radial-gradient(circle at 38% 28%, #efe7d6, #b9b2a2 62%, #7c7669);
+  content:""; position:absolute; left:50%; top:50%;
+  width:84%; aspect-ratio:2.1; border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at 38% 24%, #efe7d6, #b9b2a2 62%, #7c7669);
   box-shadow:inset 0 -4px 10px rgba(0,0,0,.45);
   transition:filter .09s, transform .12s var(--ease-hit);
 }
-.gpad--cym::before{ background:radial-gradient(circle at 34% 26%, #f4d98c, #c99a34 55%, #6e4f17); inset:26% 10%; }
-.gpad--kick::before{ inset:7% 24%; }
+.gpad--cym::before{
+  width:90%; aspect-ratio:3.4;
+  background:radial-gradient(ellipse at 34% 22%, #f4d98c, #c99a34 55%, #6e4f17);
+}
+.gpad--kick::before{ width:auto; height:88%; aspect-ratio:1; }
 .gpad span{
   position:relative; z-index:2; font-family:var(--f-note); font-size:9px; font-weight:700;
   letter-spacing:.2em; color:#15130d; text-shadow:0 1px 0 rgba(255,255,255,.22);
 }
 .gpad--cym span{ color:#2a1e06; }
 .gpad.is-hit{ border-color:var(--ember); }
-.gpad.is-hit::before{ filter:brightness(1.55) saturate(1.15); transform:scale(.94); }
+.gpad.is-hit::before{ filter:brightness(1.55) saturate(1.15); transform:translate(-50%,-50%) scale(.94); }
 
 .kit__controls{
   display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:clamp(14px,3vw,34px);
@@ -783,7 +790,8 @@ body.nose-on [data-nose]::after{
   .kit__hint{ display:none; }
   .tempo{ justify-content:center; }
   .btn{ justify-content:center; }
-  .nose{ right:12px; width:44px; height:44px; transform:none; }
+  /* park it ON the bottom bar so it can't sit on top of a real control */
+  .nose{ right:6px; bottom:1px; width:44px; height:44px; transform:none; }
   .nose:hover{ transform:none; }
   .wall__cans .can{ width:44px; height:44px; }
 }
