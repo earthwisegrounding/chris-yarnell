@@ -522,6 +522,11 @@ kbd{
   filter:grayscale(.55) contrast(1.18) brightness(.94);
   border:1px solid rgba(239,231,214,.14);
 }
+/* the source frame blows out at the left window — settle it back down */
+.cury__portrait::before{
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+  box-shadow:inset 0 0 70px 18px rgba(8,8,10,.55);
+}
 .cury__halo{
   position:absolute; inset:-9%; z-index:-1;
   background:radial-gradient(circle at 42% 40%, rgba(139,107,255,.34), transparent 62%);

@@ -82,22 +82,22 @@
     const c = it.k.c;
 
     if (it.k.kind === 'disc') {
-      ctx.beginPath(); ctx.ellipse(0, 0, 17, 5.6, 0, 0, 6.284);
+      ctx.beginPath(); ctx.ellipse(0, 0, 25, 8, 0, 0, 6.284);
       ctx.fillStyle = c; ctx.fill();
-      ctx.beginPath(); ctx.ellipse(0, -1.4, 10, 3, 0, 0, 6.284);
+      ctx.beginPath(); ctx.ellipse(0, -2, 15, 4.4, 0, 0, 6.284);
       ctx.strokeStyle = 'rgba(0,0,0,.34)'; ctx.lineWidth = 1.4; ctx.stroke();
     } else if (it.k.kind === 'ball') {
-      ctx.beginPath(); ctx.arc(0, 0, 9, 0, 6.284); ctx.fillStyle = c; ctx.fill();
-      ctx.beginPath(); ctx.arc(-3, -3, 9, .6, 2.1); ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 13, 0, 6.284); ctx.fillStyle = c; ctx.fill();
+      ctx.beginPath(); ctx.arc(-4, -4, 13, .6, 2.1); ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.2; ctx.stroke();
     } else if (it.k.kind === 'rope') {
-      ctx.strokeStyle = c; ctx.lineWidth = 4.4; ctx.lineCap = 'round';
+      ctx.strokeStyle = c; ctx.lineWidth = 6; ctx.lineCap = 'round';
       ctx.beginPath();
-      for (let i = -16; i <= 16; i += 2) ctx.lineTo(i, Math.sin(i * .5) * 3.4);
+      for (let i = -23; i <= 23; i += 2) ctx.lineTo(i, Math.sin(i * .5) * 4.6);
       ctx.stroke();
     } else {
-      ctx.strokeStyle = c; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(-17, 3); ctx.lineTo(15, -3); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(6, -1.4); ctx.lineTo(13, -8); ctx.stroke();
+      ctx.strokeStyle = c; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-24, 4); ctx.lineTo(21, -4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(8, -2); ctx.lineTo(18, -11); ctx.stroke();
     }
 
     ctx.restore();

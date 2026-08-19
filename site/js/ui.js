@@ -162,6 +162,36 @@
     }
   }
 
+  /* ─── the kit plays one silent bar of itself on arrival ──────
+     A still kit looks like a diagram. One bar of lamps tells you it's an
+     instrument before you've read the label. Visual only, once, and never
+     if the visitor has already turned sound on or started The Rite. */
+  (function () {
+    const kit = document.getElementById('kit');
+    if (!kit || YRNL.reduced) return;
+    const DEMO = {
+      0: ['kick', 'hihat', 'crash'], 2: ['hihat'], 3: ['kick'], 4: ['snare', 'hihat'],
+      6: ['hihat'], 8: ['kick', 'hihat'], 10: ['kick', 'hihat'], 11: ['kick'],
+      12: ['snare', 'hihat'], 14: ['hihat'], 16: ['kick', 'hihat'], 18: ['hihat'],
+      20: ['snare', 'hihat'], 22: ['hihat'], 24: ['tom1'], 25: ['tom2'], 26: ['floor']
+    };
+    const io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      if (YRNL.audio.on || YRNL.rite.playing) return;
+      const stepMs = 15000 / YRNL.clock.bpm;
+      Object.keys(DEMO).forEach(function (s) {
+        setTimeout(function () {
+          if (YRNL.audio.on || YRNL.rite.playing) return;   // visitor took over
+          DEMO[s].forEach(function (pad) {
+            YRNL.bus.emit('hit', { pad: pad, vel: pad === 'hihat' ? .5 : .85 });
+          });
+        }, 420 + s * stepMs);
+      });
+    }, { threshold: .35 });
+    io.observe(kit);
+  })();
+
   /* ─── bar-line grid: ticks at 16ths, accents on the downbeat ─ */
   (function () {
     const cv = document.getElementById('barlineCanvas');
