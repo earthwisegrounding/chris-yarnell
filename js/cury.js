@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════
    YARNELL — cury.js
-   Throw a thing. Cury gets the thing. The thing is never seen
+   Throw a thing. Curry gets the thing. The thing is never seen
    again. This is the documented behaviour of the black dog.
    ══════════════════════════════════════════════════════════════ */
 (function () {

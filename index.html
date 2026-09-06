@@ -34,7 +34,8 @@
   <a href="#cury"      class="spine__i" data-n="V"    aria-label="Curry"><span>CURRY</span></a>
   <a href="#wall"      class="spine__i" data-n="VI"   aria-label="The Wall"><span>THE WALL</span></a>
   <a href="#reliquary" class="spine__i" data-n="VII"  aria-label="Reliquary"><span>RELIQUARY</span></a>
-  <a href="#ledger"    class="spine__i" data-n="VIII" aria-label="The Ledger"><span>THE LEDGER</span></a>
+  <a href="#witness"   class="spine__i" data-n="VIII" aria-label="The Witness"><span>THE WITNESS</span></a>
+  <a href="#ledger"    class="spine__i" data-n="IX"   aria-label="The Ledger"><span>THE LEDGER</span></a>
 </nav>
 
 <button class="sound" id="soundToggle" aria-pressed="false">
@@ -336,7 +337,7 @@
   </div>
 </section>
 
-<!-- ═══════════════ V. CURY ═══════════════ -->
+<!-- ═══════════════ V. CURRY ═══════════════ -->
 <section class="cury" id="cury" data-reveal>
   <div class="sect-head">
     <span class="sect-head__num">V</span>
@@ -345,7 +346,7 @@
   </div>
 
   <div class="cury__grid">
-    <div class="cury__portrait" data-nose style="--nx:73%;--ny:55%;--ns:9%">
+    <div class="cury__portrait">
       <div class="cury__halo" aria-hidden="true"></div>
       <img src="img/cury.jpg" alt="Curry, Chris's black dog, lying on the floor and looking up at the camera." loading="lazy" width="414" height="414">
     </div>
@@ -417,10 +418,59 @@
   </div>
 </section>
 
-<!-- ═══════════════ VIII. LEDGER ═══════════════ -->
-<section class="ledger" id="ledger" data-reveal>
+<!-- ═══════════════ VIII. THE WITNESS ═══════════════ -->
+<section class="witness" id="witness" data-reveal data-state="idle">
   <div class="sect-head">
     <span class="sect-head__num">VIII</span>
+    <h2 class="sect-head__title">THE&nbsp;WITNESS</h2>
+    <span class="sect-head__rule" aria-hidden="true"></span>
+  </div>
+
+  <div class="witness__grid">
+    <div class="witness__copy">
+      <p class="witness__lede" data-r>The one person in the room<br>who was <b>not watching the singer.</b></p>
+
+      <p class="witness__note" data-r>The College interviewed everyone who would hold still: bandmates, bartenders, the dog. One source declined to be catalogued and then talked for two hours anyway. <em>Wretchin.</em> Chris's girlfriend. Primary source. Unimpressed by the College. She has agreed to take questions — not in writing, not by appointment. In person. Well: in voice.</p>
+
+      <ul class="dossier" data-r>
+        <li><b>STANDING</b><span>Girlfriend. Outranks this document.</span></li>
+        <li><b>CREDIBILITY</b><span>Total. Has seen him before coffee.</span></li>
+        <li><b>WILL DISCUSS</b><span>Chris. The dog. The frisbee situation. Whether the drummer stays.</span></li>
+        <li><b>WILL NOT</b><span>Be photographed for a codex. Fair.</span></li>
+      </ul>
+
+      <p class="witness__fine" data-r>This opens your microphone. She hears you; the College does not. The Rite falls silent while she talks — house rules. Her voice is carried by ElevenLabs.</p>
+    </div>
+
+    <div class="witness__door" data-r>
+      <div class="seal">
+        <div class="seal__halo" aria-hidden="true"></div>
+        <button class="seal__btn" id="sealBtn" aria-label="Knock to summon Wretchin" aria-pressed="false">
+          <canvas class="seal__canvas" id="sealCanvas" aria-hidden="true"></canvas>
+        </button>
+      </div>
+      <p class="knocks" id="knockLamps" aria-hidden="true"><i></i><i></i><i></i></p>
+      <p class="witness__state" id="witnessState" aria-live="polite">KNOCK THREE TIMES</p>
+      <p class="witness__sub" id="witnessSub">She does not answer to buttons.</p>
+      <button class="btn btn--ghost witness__end" id="witnessEnd" hidden>LEAVE HER BE</button>
+    </div>
+  </div>
+
+  <div class="depo" data-r>
+    <div class="depo__head">
+      <span class="depo__title">DEPOSITION · TAKEN LIVE</span>
+      <span class="depo__clock" id="depoClock">LINE CLOSED</span>
+    </div>
+    <ol class="depo__list" id="depoList" aria-live="polite" aria-label="Transcript of the conversation with Wretchin">
+      <li class="depo__empty" id="depoEmpty" data-who="sys"><b>—</b><p>No testimony on file. Knock.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════════ IX. LEDGER ═══════════════ -->
+<section class="ledger" id="ledger" data-reveal>
+  <div class="sect-head">
+    <span class="sect-head__num">IX</span>
     <h2 class="sect-head__title">THE&nbsp;LEDGER</h2>
     <span class="sect-head__rule" aria-hidden="true"></span>
   </div>
@@ -479,6 +529,7 @@
 <script src="js/kit.js"></script>
 <script src="js/cury.js"></script>
 <script src="js/wall.js"></script>
+<script src="js/witness.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>

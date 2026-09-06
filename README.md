@@ -42,6 +42,14 @@ kit still lights up.
 keyed by `data-pad`. Only one is ever laid out; the ripple canvas measures
 whichever currently has a box.
 
+**The Witness.** Wretchin, Chris's girlfriend, is an ElevenLabs conversational
+agent (`js/witness.js`). There is no build step, so the `@elevenlabs/client`
+SDK is `import()`ed from jsDelivr on the first knock and never loaded for
+visitors who don't knock. Three knocks on the seal start a websocket session;
+her output spectrum is drawn as the ember corona, the mic's as the violet ring
+inside it, and every line is appended to the deposition. The Rite is stopped on
+connect so she isn't talking over a drum loop.
+
 **Performance.** Every canvas runs its rAF only while its section is on screen
 (IntersectionObserver), device pixel ratio is capped at 2, and particle counts
 scale with area. `prefers-reduced-motion` is honoured throughout.
