@@ -803,6 +803,19 @@ kbd{
 .colophon__meta{
   margin:8px 0 0; max-width:52ch; font-size:11px; line-height:1.8; color:var(--ash-dim);
 }
+.site-credit{
+  margin:22px 0 0; padding-top:18px; border-top:var(--rule);
+  width:min(100%, 420px); font-size:11px; line-height:1.4;
+}
+.site-credit a{
+  display:inline-flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px;
+  color:var(--ash-dim); text-decoration:none; transition:color .2s ease;
+}
+.site-credit img{ width:53px; height:40px; opacity:.85; transition:opacity .2s ease; }
+.site-credit strong{ font-weight:700; color:var(--bone); opacity:.82; transition:color .2s ease, opacity .2s ease; }
+.site-credit a:hover, .site-credit a:focus-visible{ color:var(--ash); }
+.site-credit a:hover strong, .site-credit a:focus-visible strong{ color:#fff; opacity:1; }
+.site-credit a:hover img, .site-credit a:focus-visible img{ opacity:1; }
 
 /* ═══════════════ NOSE EASTER EGG ════════════════════════════ */
 /* An easter egg shouldn't be permanent chrome. It stays hidden until the
